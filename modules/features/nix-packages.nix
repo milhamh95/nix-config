@@ -19,6 +19,7 @@
         pkgs.fishPlugins.colored-man-pages
         pkgs.fzf
         pkgs.lazygit
+        pkgs.lite
         pkgs.lsd
         pkgs.openssl
         pkgs.sops
