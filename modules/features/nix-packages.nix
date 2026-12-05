@@ -22,6 +22,7 @@
         pkgs.lite
         pkgs.lsd
         pkgs.openssl
+        pkgs.px0
         pkgs.sops
         pkgs.ripgrep
         pkgs.vim
