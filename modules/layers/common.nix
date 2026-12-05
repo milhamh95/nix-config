@@ -30,7 +30,7 @@
     den.aspects.shottr
     den.aspects.revpdf
     den.aspects.recordly
-    den.aspects.tinycast
+    # den.aspects.tinycast
     den.aspects.karabiner
     den.aspects.better-audio
     den.aspects.flashspace
