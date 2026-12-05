@@ -2,7 +2,10 @@
 {
   den.aspects.mbp.darwin = {
     system.defaults.controlcenter.BatteryShowPercentage = true;
-    homebrew.casks = [ "batfi" ];
+    homebrew.casks = [
+      "batfi"
+      "dbx"
+    ];
   };
 
   # Host-specific dotfiles: home.file at host scope is inert, so this must
