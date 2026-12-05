@@ -17,6 +17,7 @@
     den.aspects.wezterm
 
     den.aspects.homebrew-engine
+    den.aspects.amp
     den.aspects.git
     den.aspects.browsers
     den.aspects.api-tools
