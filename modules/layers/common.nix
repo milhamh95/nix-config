@@ -9,7 +9,7 @@
     den.aspects.fish-abbr
     den.aspects.fish-functions
     den.aspects.fish-git-functions
-    den.aspects.atuin
+    # den.aspects.atuin
     den.aspects.fastfetch
     den.aspects.mise
     den.aspects.ghostty
