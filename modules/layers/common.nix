@@ -11,7 +11,7 @@
     den.aspects.fish-git-functions
     # den.aspects.atuin
     den.aspects.fastfetch
-    den.aspects.mise
+    # den.aspects.mise
     den.aspects.ghostty
     den.aspects.bat
     den.aspects.wezterm
