@@ -9,9 +9,9 @@
     den.aspects.fish-abbr
     den.aspects.fish-functions
     den.aspects.fish-git-functions
-    # den.aspects.atuin
+    den.aspects.atuin
     den.aspects.fastfetch
-    # den.aspects.mise
+    den.aspects.mise
     den.aspects.ghostty
     den.aspects.bat
     den.aspects.wezterm
@@ -30,7 +30,7 @@
     den.aspects.shottr
     den.aspects.revpdf
     den.aspects.recordly
-    # den.aspects.tinycast
+    den.aspects.tinycast
     den.aspects.karabiner
     den.aspects.better-audio
     den.aspects.flashspace
