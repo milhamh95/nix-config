@@ -299,10 +299,12 @@ graph TD
   nix_packages[/"nix-packages · shared"\]:::nix_packages_c
   personal_folder[/"personal-folder · shared"\]:::personal_folder_c
   recordly[/"recordly · shared"\]:::recordly_c
+  revpdf[/"revpdf · shared"\]:::revpdf_c
   shottr[/"shottr · shared"\]:::shottr_c
   sops[/"sops · shared"\]:::sops_c
   ssh[/"ssh · shared"\]:::ssh_c
   system_defaults[/"system-defaults · shared"\]:::system_defaults_c
+  tinycast[/"tinycast · shared"\]:::tinycast_c
   wezterm[/"wezterm · shared"\]:::wezterm_c
   window_tools[/"window-tools · shared"\]:::window_tools_c
   work[/"work · shared"\]:::work_c
@@ -335,7 +337,9 @@ graph TD
   common --> sops
   common --> activation_fix
   common --> shottr
+  common --> revpdf
   common --> recordly
+  common --> tinycast
   common --> karabiner
   common --> better_audio
   common --> flashspace
@@ -374,10 +378,12 @@ graph TD
   classDef nix_packages_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef personal_folder_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef recordly_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
+  classDef revpdf_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef shottr_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef sops_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef ssh_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef system_defaults_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
+  classDef tinycast_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef wezterm_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef window_tools_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
   classDef work_c fill:#e16f24,stroke:#e16f24,color:#1f2328,stroke-width:2px
