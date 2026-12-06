@@ -6,7 +6,6 @@
       environment.systemPackages = [
         pkgs.amp
         pkgs.claude-code
-        pkgs.pi
         pkgs.age
         pkgs.coreutils
         pkgs.curl
