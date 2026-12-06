@@ -1,11 +1,18 @@
-{ inputs, ... }:
+{ ... }:
 {
   den.aspects.nix-packages.darwin =
     { pkgs, ... }:
     {
       environment.systemPackages = [
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.amp
+        pkgs.amp
+        pkgs.claude-code
+        pkgs.claude-desktop
+        pkgs.herdr
+        pkgs.herdr-app
+        pkgs.orca
+        pkgs.pi
+        pkgs.t3code
+        pkgs.t3code-desktop
         pkgs.age
         pkgs.coreutils
         pkgs.curl

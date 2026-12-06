@@ -11,19 +11,12 @@
 
       homebrew = {
         enable = true;
-        taps = [ "stablyai/orca" ];
-
         brews = [
           "bash"
-          "herdr"
           "mas"
           "mole"
-          "opencode"
-          "pi-coding-agent"
           "xcodegen"
         ];
-
-        casks = [ "stablyai/orca/orca" ];
 
         onActivation.autoUpdate = true;
         onActivation.upgrade = true;
