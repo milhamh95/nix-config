@@ -9,13 +9,12 @@ Personal Nix configuration for macOS — manages system packages, dotfiles, and 
 | Machine | Identity | Plugged layers | Use |
 |---|---|---|---|
 | `mac-desktop` | `milhamh95` | work | Main desktop |
-| `mbp` | `milhamh95` | personal | Personal laptop |
+| `mbp` | `milhamh95` | none | Personal laptop |
 
 Every machine always gets `den.aspects.common` (git, fish, terminal apps, ...).
-`work` and `personal` are pluggable layers, switched on per host with one line
+`work` is the only pluggable layer, switched on per host with one line
 in `modules/hosts/<name>.nix` (`provides.to-users.includes = [ den.aspects.work ]`).
-Delete the line to unplug. See [Architecture](docs/architecture.md) for the
-layout and the rules that aren't obvious from the code.
+Delete the line to unplug. See [AGENTS.md](AGENTS.md) for the rules and recipes.
 
 ## Prerequisites
 
@@ -103,7 +102,6 @@ Only needed once when building this repo from scratch — not on new machines.
 # Put your raw secrets in secrets/raw/
 mkdir -p secrets/raw
 cp ~/.ssh/id_github_personal secrets/raw/id_github_personal
-cp ~/.sdkman/candidates/maven/current/conf/settings.xml secrets/raw/maven_settings.xml
 
 # Encrypt them — also generates the age key
 make setup-secrets
@@ -187,8 +185,9 @@ sudo nix-collect-garbage -d
 
 ## Documentation
 
-- [Architecture](docs/architecture.md) — layer system, directory structure, per-machine config
-- [den Concepts](docs/den.md) — aspects, hosts, includes, generated den diagrams
+- [AGENTS.md](AGENTS.md) — rules, gotchas, and recipes for this repo
+- [Generated diagrams](docs/diagrams/den/) — aspect topology, rebuilt with `nix run .#write-diagrams`
+- [den docs](https://den.denful.dev/explanation/core-principles/) — the framework this config uses
 - [Secrets Management](docs/secrets-management.md) — SSH keys, sops/age setup
 - [Paid Apps](docs/paid-apps.md) — license info and device limits
 

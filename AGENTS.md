@@ -1,6 +1,11 @@
 # AGENTS.md
 
-Recipes + commands for this repo. Concepts/diagrams: `docs/den.md`.
+Personal nix-darwin config. Two macs (`mbp`, `mac-desktop`), one user
+(`milhamh95`), flake-parts + home-manager + sops-nix, built on
+[denful/den](https://github.com/denful/den).
+
+Recipes + commands for this repo. Generated aspect diagrams: `docs/diagrams/den/`.
+Concepts: [den docs](https://den.denful.dev/explanation/core-principles/).
 
 **Trap:** content on a host aspect's `homeManager` is silently inert — never
 reaches the user config, no error. Put user-facing content on the `user`
@@ -17,34 +22,23 @@ nix eval .#darwinConfigurations.<host>.system.drvPath --raw >/dev/null && echo O
 nix build .#darwinConfigurations.<host>.system --no-link                            # minutes, before done
 nix flake check                                                                     # builds both hosts, see modules/checks.nix
 nix eval .#darwinConfigurations.<host>.config.home-manager.users.milhamh95.<opt>     # inspect one built value
-nix run .#write-diagrams                                                            # regen docs/diagrams/den + docs/den.md section after aspect changes
+nix run .#write-diagrams                                                            # regen docs/diagrams/den after aspect changes
 ```
 
-**Commits:** Conventional Commits, scoped — `type(scope): summary`. Scope is
-the aspect/host/layer touched (`feat(git): ...`, `fix(mbp): ...`,
-`docs(den): ...`) or a cross-cutting area (`ci`, `flake`, `secrets`) when no
-single aspect fits. Omit scope only for a repo-wide change. Types: `feat`,
-`fix`, `docs`, `ref`, `chore`, `test`.
+**Dotfile paths:** use `inputs.self + "/dotfiles/..."`, never a relative path.
 
-**Dotfile paths:** always `inputs.self + "/dotfiles/..."` (or `self.lib.dotfile`
-helper). Never relative — breaks when the referencing file moves.
+**Packages:** llm-agents.nix packages are exposed as `pkgs.<name>` by an overlay
+in `modules/defaults.nix` (e.g. `pkgs.claude-code`, `pkgs.pi`, `pkgs.amp-cli`).
+A name that exists in both nixpkgs and llm-agents takes the llm-agents version.
+Before adding a package, dry-run it: `nix build .#darwinConfigurations.<host>.system --dry-run`.
+A long list of `.drv` lines means a source build (slow). The llm-agents cache
+(`cache.numtide.com`) is not in `nix.settings` yet, so a fresh machine may build
+llm-agents packages from source.
 
-## Recipe: new feature (app/tool/setting)
-
-`modules/features/<name>.nix`:
-
-```nix
-{
-  den.aspects.<name>.darwin.homebrew.casks = [ "some-app" ];   # system side
-  den.aspects.<name>.homeManager = { pkgs, lib, ... }: {       # user side
-    programs.<name>.enable = true;
-  };
-}
-```
-
-Copy a small existing aspect (`bat.nix`, `ghostty.nix`) as a starting point.
-All-machines → add to `common.nix` includes. Host-only → plug via that
-host's `provides.to-users.includes` (see `mac-desktop.nix`).
+**Apps:** GUI apps go in Homebrew casks, not Nix. macOS expects them in
+`/Applications`, FlashSpace maps apps by that path, and vendor auto-updates
+work. Nix is for CLI tools. One cask per aspect file, e.g.
+`modules/features/herdr-app.nix`, then add the aspect to `layers/common.nix`.
 
 ## Recipe: new host
 

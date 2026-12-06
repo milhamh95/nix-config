@@ -53,7 +53,7 @@ den.aspects.mac-desktop.provides.to-users.homeManager = {
 ```
 
 It must go through `provides.to-users`. Plain `homeManager` on a host aspect
-is ignored without an error. See [architecture.md](architecture.md#rules-that-arent-obvious-from-the-code).
+is ignored without an error. See [AGENTS.md](../AGENTS.md).
 
 ## Skip secrets
 

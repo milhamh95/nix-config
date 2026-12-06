@@ -1,5 +1,5 @@
-# Install apps using homebrew for consistent paths across machines.
-# This makes it easier to map applications to FlashSpace.
+# Install GUI apps using homebrew for consistent paths across machines.
+# This makes it easier to map applications to FlashSpace. CLI tools stay in Nix.
 # Each app's cask lives with its own aspect. This file owns only the engine.
 {
   den.aspects.homebrew-engine.darwin =
