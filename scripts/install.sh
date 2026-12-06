@@ -135,16 +135,45 @@ make "$MAKE_TARGET"
 echo ""
 echo -e "${GREEN}=== Installation complete! ===${NC}"
 echo ""
-echo "Next steps:"
-echo "  1. Restart your terminal to use fish shell"
-echo "  2. Switch git remote to SSH (after restart):"
-echo "     cd $INSTALL_DIR"
-echo "     git remote set-url origin git@personal:milhamh95/nix-config.git"
 
-if [ "$SKIP_SECRETS" = true ]; then
+if [ "$SKIP_SECRETS" = false ]; then
+    # Secrets are installed, so the GitHub SSH key is in place.
+    echo -e "${BLUE}Connect this repo to your GitHub${NC}"
+    echo "Use the GitHub account that owns the repo (the SSH key belongs to it)."
     echo ""
-    echo -e "${YELLOW}Secrets were skipped.${NC}"
-    echo "To enable secrets later:"
-    echo "  1. Save your age key to $INSTALL_DIR/secrets/age/keys.txt"
-    echo "  2. Run the matching switch command (e.g., make switch)"
+    while true; do
+        read -p "GitHub username: " GH_USER
+        if [[ "$GH_USER" =~ ^[A-Za-z0-9-]+$ ]]; then break; fi
+        echo -e "${RED}Invalid username (letters, digits and hyphens only)${NC}"
+    done
+    read -p "Repo name [nix-config]: " GH_REPO
+    GH_REPO="${GH_REPO:-nix-config}"
+    if [[ ! "$GH_REPO" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        echo -e "${RED}Invalid repo name. Keeping the HTTPS remote.${NC}"
+    else
+        echo ""
+        echo "Checking which GitHub account the SSH key belongs to:"
+        # ssh -T exits 1 even on success, so ignore the exit code.
+        ssh -T git@github.com 2>&1 || true
+        echo ""
+        git -C "$INSTALL_DIR" remote set-url origin "git@github.com:$GH_USER/$GH_REPO.git"
+        echo -e "${GREEN}Remote set to git@github.com:$GH_USER/$GH_REPO.git ✅${NC}"
+    fi
+else
+    # Secrets were skipped. Print the manual steps; nothing is changed here.
+    echo -e "${YELLOW}Secrets were skipped. To finish setup manually:${NC}"
+    echo ""
+    echo "  1. Save your age key to:"
+    echo "       $INSTALL_DIR/secrets/age/keys.txt"
+    echo "     and copy it to:"
+    echo "       ~/Library/Application Support/sops/age/keys.txt  (chmod 600)"
+    echo "  2. Rebuild with secrets enabled:"
+    echo "       cd $INSTALL_DIR && make switch"
+    echo "  3. Connect the repo to your GitHub (optional, needs your SSH key on GitHub):"
+    echo "       git -C $INSTALL_DIR remote set-url origin git@github.com:<username>/<repo>.git"
 fi
+
+# Open a new Ghostty window so the fish shell is active.
+echo ""
+echo "Opening Ghostty..."
+open -a Ghostty || echo -e "${YELLOW}Ghostty is not installed yet. Open a new terminal manually.${NC}"
