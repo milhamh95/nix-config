@@ -1,7 +1,9 @@
 { inputs, den, self, ... }:
 {
-  den.aspects.mac-desktop.darwin = {
+  den.aspects.mac-desktop.darwin = { lib, ... }: {
     system.defaults.controlcenter.BatteryShowPercentage = false;
+    # Bigger than the shared 1.5 default (system-defaults.nix).
+    system.defaults.universalaccess.mouseDriverCursorSize = lib.mkForce 2.0;
     homebrew.casks = [
       "bettermouse"
       "bettertouchtool"
