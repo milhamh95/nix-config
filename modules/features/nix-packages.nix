@@ -4,10 +4,13 @@
     { pkgs, ... }:
     {
       environment.systemPackages = [
+        # From llm-agents.nix (via the overlay in defaults.nix)
         pkgs.amp-cli
         pkgs.claude-code
         pkgs.herdr
         pkgs.pi
+
+        # From nixpkgs
         pkgs.age
         pkgs.coreutils
         pkgs.curl
