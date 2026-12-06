@@ -4,7 +4,7 @@
     { pkgs, ... }:
     {
       environment.systemPackages = [
-        pkgs.amp
+        pkgs.amp-cli
         pkgs.claude-code
         pkgs.age
         pkgs.coreutils

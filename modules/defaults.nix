@@ -10,6 +10,9 @@
       # Expose llm-agents packages as pkgs.<name> (e.g. pkgs.claude-code).
       (final: prev: inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system})
 
+      # Amp CLI from llm-agents (the desktop app is the Homebrew cask).
+      (final: prev: { amp-cli = prev.amp; })
+
       # Override fish package to disable tests (they fail on darwin)
       (final: prev: {
         fish = prev.fish.overrideAttrs (oldAttrs: {
