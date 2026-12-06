@@ -18,6 +18,9 @@
 
     den.aspects.homebrew-engine
     den.aspects.amp-desktop
+    den.aspects.herdr-app
+    den.aspects.claude-desktop
+    den.aspects.t3code
     den.aspects.git
     den.aspects.browsers
     den.aspects.api-tools
