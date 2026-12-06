@@ -6,8 +6,6 @@
       environment.systemPackages = [
         pkgs.amp
         pkgs.claude-code
-        pkgs.claude-desktop
-        pkgs.orca
         pkgs.pi
         pkgs.age
         pkgs.coreutils
