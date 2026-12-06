@@ -7,12 +7,8 @@
         pkgs.amp
         pkgs.claude-code
         pkgs.claude-desktop
-        pkgs.herdr
-        pkgs.herdr-app
         pkgs.orca
         pkgs.pi
-        pkgs.t3code
-        pkgs.t3code-desktop
         pkgs.age
         pkgs.coreutils
         pkgs.curl
