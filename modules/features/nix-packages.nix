@@ -7,6 +7,7 @@
         pkgs.amp-cli
         pkgs.claude-code
         pkgs.herdr
+        pkgs.pi
         pkgs.age
         pkgs.coreutils
         pkgs.curl
