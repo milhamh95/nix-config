@@ -15,7 +15,7 @@ Every machine always gets `den.aspects.common` (git, fish, terminal apps, ...).
 `work` and `personal` are pluggable layers, switched on per host with one line
 in `modules/hosts/<name>.nix` (`provides.to-users.includes = [ den.aspects.work ]`).
 Delete the line to unplug. See [Architecture](docs/architecture.md) for the
-full layer diagram, directory structure, and what's installed where.
+layout and the rules that aren't obvious from the code.
 
 ## Prerequisites
 
