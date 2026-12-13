@@ -3,5 +3,6 @@
     "brave-browser"
     "google-chrome"
     "google-chrome@beta"
+    "helium-browser"
   ];
 }
