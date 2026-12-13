@@ -20,6 +20,7 @@
     den.aspects.amp-desktop
     den.aspects.herdr-app
     den.aspects.rex-app
+    den.aspects.dimble
     den.aspects.claude-desktop
     den.aspects.t3code
     den.aspects.git
