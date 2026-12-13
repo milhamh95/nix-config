@@ -32,6 +32,7 @@
     den.aspects.sops
     den.aspects.activation-fix
     den.aspects.shottr
+    den.aspects.stats
     den.aspects.zapfast
     den.aspects.revpdf
     den.aspects.recordly
