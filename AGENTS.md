@@ -57,9 +57,13 @@ else needs editing once this exists.
 ```bash
 ssh-keygen -t ed25519 -C "you@company.example" -f secrets/raw/id_github_<company>
 sops --encrypt secrets/raw/id_github_<company> > secrets/id_github_<company>.enc
-mv secrets/raw/id_github_<company>.pub dotfiles/ssh/id_github_<company>.pub
+mv secrets/raw/id_github_<company>.pub dotfiles/ssh/id_github_<company>.pub   # public key: not encrypted
 rm secrets/raw/id_github_<company>   # plaintext private key — never commit
 ```
+
+Then add `dotfiles/ssh/id_github_<company>.pub` to the **second** GitHub account
+(Settings → SSH and GPG keys → New SSH key). Without this, GitHub rejects the
+key and nothing else works.
 
 `modules/layers/<company>.nix`:
 
@@ -112,7 +116,11 @@ by name. Verify:
 ```bash
 nix eval .#darwinConfigurations.<host>.config.home-manager.users.milhamh95.programs.ssh.settings --apply builtins.attrNames
 nix eval .#darwinConfigurations.<host>.config.home-manager.users.milhamh95.sops.secrets.id_github_<company>.path
+ssh -T git@<company>   # after switch: should greet the second account's username
 ```
+
+Clone work repos with `gclone`, or the `git@<company>:` alias. HTTPS GitHub
+URLs are rewritten to `git@github.com:` (`git.nix`), which uses the personal key.
 
 Remove: delete the plug line. `Host` block disappears from `~/.ssh/config`,
 `gclone` stops offering it. Aspect/secret/dotfile files can stay (dead,
