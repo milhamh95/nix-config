@@ -57,7 +57,7 @@ echo ""
 echo "Step 3: Checking Nix..."
 if ! command -v nix &> /dev/null; then
     echo "Installing Nix..."
-    curl -sSfL https://artifacts.nixos.org/nix-installer | \
+    curl -sSfL https://channels.nixos.org/nix-latest/nix-installer | \
       sh -s -- install --enable-flakes
 
     # Source nix to make it available in current shell
