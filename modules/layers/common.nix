@@ -22,7 +22,7 @@
     den.aspects.rex-app
     den.aspects.dimble
     den.aspects.claude-desktop
-    # den.aspects.t3code
+    den.aspects.t3code
     den.aspects.git
     den.aspects.browsers
     den.aspects.api-tools
