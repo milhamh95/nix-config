@@ -12,8 +12,10 @@
     ];
   };
 
-  # PLUG: work layer. Delete this line to unplug.
-  den.aspects.mac-desktop.provides.to-users.includes = [ den.aspects.work ];
+  den.aspects.mac-desktop.provides.to-users.includes = [
+    den.aspects.nix-gc # weekly Nix cleanup, regular Nix only
+    den.aspects.work # PLUG: work layer. Delete this line to unplug.
+  ];
 
   # Host-specific dotfiles: home.file at host scope is inert, so this must
   # go through provides.to-users to actually reach the user's HM eval.

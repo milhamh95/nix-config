@@ -44,7 +44,28 @@ work. Nix is for CLI tools. One cask per aspect file, e.g.
 
 1. Copy `modules/hosts/mbp.nix` → `modules/hosts/<host>.nix`.
 2. `modules/hosts.nix`: `den.hosts.aarch64-darwin.<host>.users.milhamh95 = { };`
-3. Stage both by name, verify with `nix eval .#darwinConfigurations.<host>.system.drvPath --raw`.
+3. Keep exactly one of `den.aspects.nix-gc` (regular Nix, copied from `mbp`)
+   or `den.aspects.nix-determinate` (below) in the host's includes.
+4. Stage both by name, verify with `nix eval .#darwinConfigurations.<host>.system.drvPath --raw`.
+
+## Recipe: host with Determinate Nix
+
+Only for a Mac where Determinate Nix is installed (e.g. by company IT, with
+or without MDM). Hosts with regular Nix use `den.aspects.nix-gc` instead.
+
+In `modules/hosts/<host>.nix`:
+
+```nix
+den.aspects.<host>.provides.to-users.includes = [ den.aspects.nix-determinate ];
+```
+
+Add it to the existing list if the host already has one, and remove
+`den.aspects.nix-gc` from it (with both, the build fails: `nix.gc.automatic
+requires nix.enable`). It sets `nix.enable = false`, so `nix.*` settings
+(`modules/defaults.nix`) are silently ignored there.
+
+First switch: `nix run nix-darwin -- switch` (under `sudo`), then
+`darwin-rebuild`. The `make install-*` scripts are for the personal hosts only.
 
 ## Recipe: new company layer
 

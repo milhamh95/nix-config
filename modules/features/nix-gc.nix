@@ -1,5 +1,6 @@
 # Weekly garbage collection + store optimisation, so /nix/store doesn't
 # grow unbounded between manual `make clean` runs.
+# Plugged in per host. Regular Nix only: needs `nix.enable`.
 {
   den.aspects.nix-gc.darwin = {
     nix.gc = {

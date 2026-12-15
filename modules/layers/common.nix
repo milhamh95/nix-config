@@ -3,7 +3,6 @@
 {
   den.aspects.common.includes = [
     den.aspects.nix-packages
-    den.aspects.nix-gc
     den.aspects.system-defaults
     den.aspects.fish
     den.aspects.fish-abbr

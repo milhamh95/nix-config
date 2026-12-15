@@ -8,6 +8,9 @@
     ];
   };
 
+  # Weekly Nix cleanup. Regular Nix only.
+  den.aspects.mbp.provides.to-users.includes = [ den.aspects.nix-gc ];
+
   # Host-specific dotfiles: home.file at host scope is inert, so this must
   # go through provides.to-users to actually reach the user's HM eval.
   den.aspects.mbp.provides.to-users.homeManager.home.file = {
