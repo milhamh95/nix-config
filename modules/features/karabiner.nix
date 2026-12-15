@@ -1,14 +1,15 @@
-{ self, ... }:
+_:
 {
   den.aspects.karabiner.darwin.homebrew.casks = [ "karabiner-elements" ];
 
   den.aspects.karabiner.homeManager =
-    { lib, ... }:
+    { config, lib, ... }:
     {
-      home.file.".config/karabiner/karabiner.json" = self.lib.dotfile {
-        path = "karabiner/karabiner.json";
-        label = "Karabiner config";
-      };
+      # Karabiner rewrites karabiner.json itself, so it can't be a read-only
+      # /nix/store symlink. Link to the repo file instead (writable, and GUI
+      # edits land in git).
+      home.file.".config/karabiner/karabiner.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/nix-config/dotfiles/karabiner/karabiner.json";
 
       home.activation.configureKarabiner = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
         if [ -f "$HOME/.config/karabiner/karabiner.json.backup" ]; then
