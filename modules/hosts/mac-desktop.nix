@@ -22,29 +22,13 @@
   # This whole block is a function so `lib` resolves to home-manager's own
   # lib (with `.hm.dag`), not the outer flake-parts lib.
   den.aspects.mac-desktop.provides.to-users.homeManager =
-    { lib, ... }:
+    { config, lib, ... }:
     {
       home.file = {
-        ".config/flashspace/profiles.json" = self.lib.dotfile {
-          path = "mac-desktop/flashspace/profiles.json";
-          label = "Flashspace profiles";
-          force = true;
-        };
-        ".config/flashspace/settings.json" = self.lib.dotfile {
-          path = "mac-desktop/flashspace/settings.json";
-          label = "Flashspace settings";
-          force = true;
-        };
-        ".config/kickapp/config.json" = self.lib.dotfile {
-          path = "mac-desktop/kickapp/config.json";
-          label = "KickApp config";
-          force = true;
-        };
-        ".config/switor/config.json" = self.lib.dotfile {
-          path = "mac-desktop/switor/config.json";
-          label = "Switor config";
-          force = true;
-        };
+        ".config/flashspace/profiles.json" = self.lib.dotfileWritable config "mac-desktop/flashspace/profiles.json";
+        ".config/flashspace/settings.json" = self.lib.dotfileWritable config "mac-desktop/flashspace/settings.json";
+        ".config/kickapp/config.json" = self.lib.dotfileWritable config "mac-desktop/kickapp/config.json";
+        ".config/switor/config.json" = self.lib.dotfileWritable config "mac-desktop/switor/config.json";
       };
 
       programs.fish.shellAbbrs = {
