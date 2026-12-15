@@ -34,6 +34,25 @@
       "com.apple.Accessibility" = {
         ButtonShapesEnabled = true;
       };
+      # Disable Spotlight (64) and Finder search window (65) shortcuts.
+      # Note: this replaces the whole AppleSymbolicHotKeys dict, so any other
+      # system shortcuts must be declared here too.
+      "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+        "64" = {
+          enabled = false;
+          value = {
+            type = "standard";
+            parameters = [ 32 49 1048576 ];
+          };
+        };
+        "65" = {
+          enabled = false;
+          value = {
+            type = "standard";
+            parameters = [ 32 49 1572864 ];
+          };
+        };
+      };
       "com.apple.SoftwareUpdate" = {
         AutomaticCheckEnabled = true;
         ScheduleFrequency = 1;
