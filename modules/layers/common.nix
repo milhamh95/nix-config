@@ -18,6 +18,7 @@
     den.aspects.homebrew-engine
     den.aspects.amp-desktop
     den.aspects.herdr-app
+    den.aspects.nimbra
     den.aspects.rex-app
     den.aspects.dimble
     den.aspects.claude-desktop

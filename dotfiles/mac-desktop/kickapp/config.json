@@ -28,9 +28,9 @@
         },
         {
           "id" : "7C478966-3E59-4367-A0BD-A685956DB8B5",
-          "name" : "Spark",
-          "bundleIdentifier" : "com.readdle.smartemail-Mac",
-          "path" : "\/Applications\/Spark.app"
+          "name" : "Nimbra",
+          "bundleIdentifier" : "com.riangle.nimbra",
+          "path" : "\/Applications\/Nimbra.app"
         },
         {
           "id" : "99043CA5-E23A-45E4-839B-6D2CAA8AF470",

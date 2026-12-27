@@ -12,7 +12,6 @@
     "PastePal" = 1503446680;
     "Presentify" = 1507246666;
     "SnippetsLab" = 1006087419;
-    "Spark" = 1176895641;
     "Spokenly" = 6740315592;
   };
 }

@@ -8,9 +8,9 @@
         {
           "apps" : [
             {
-              "bundleIdentifier" : "com.readdle.smartemail-Mac",
-              "iconPath" : "/Applications/Spark.app/Contents/Resources/AppIcon.icns",
-              "name" : "Spark"
+              "bundleIdentifier" : "com.riangle.nimbra",
+              "iconPath" : "/Applications/Nimbra.app/Contents/Resources/AppIcon.icns",
+              "name" : "Nimbra"
             }
           ],
           "display" : "XG27UCS",
@@ -148,9 +148,9 @@
               "name" : "Slack"
             },
             {
-              "bundleIdentifier" : "com.readdle.smartemail-Mac",
-              "iconPath" : "/Applications/Spark.app/Contents/Resources/AppIcon.icns",
-              "name" : "Spark"
+              "bundleIdentifier" : "com.riangle.nimbra",
+              "iconPath" : "/Applications/Nimbra.app/Contents/Resources/AppIcon.icns",
+              "name" : "Nimbra"
             }
           ],
           "display" : "XG27UCS",
