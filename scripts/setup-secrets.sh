@@ -80,6 +80,10 @@ creation_rules:
     key_groups:
       - age:
           - *user_age
+  - path_regex: secrets/.*\.enc\$
+    key_groups:
+      - age:
+          - *user_age
 EOF
 
 echo -e "${GREEN}.sops.yaml updated with your public key${NC}"
